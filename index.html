@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Menggunakan penanggalan Hijriah untuk versi aplikasi -->
+    <title>Aplikasi Review Jualan (Versi 1448 H)</title>
+    <style>
+        /* Mengatur tampilan dasar seluruh halaman */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        /* Membuat wadah (kotak) utama aplikasi di tengah halaman */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        h1, h2 {
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        /* Merapikan jarak antar isian form */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #34495e;
+        }
+
+        /* Gaya untuk kotak input teks, angka, dan area teks besar */
+        input[type="text"], 
+        input[type="number"], 
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            box-sizing: border-box; /* Mencegah input keluar dari batas kotak */
+            font-family: inherit;
+        }
+
+        /* Gaya untuk tombol */
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #2ecc71;
+        }
+
+        /* Gaya untuk daftar ulasan di bagian bawah */
+        .review-list {
+            margin-top: 40px;
+            border-top: 2px dashed #ecf0f1;
+            padding-top: 20px;
+        }
+
+        .review-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 5px solid #27ae60;
+        }
+
+        .review-item h4 {
+            margin: 0 0 8px 0;
+            color: #2c3e50;
+        }
+
+        .review-item .rating {
+            color: #f39c12;
+            font-weight: bold;
+        }
+        
+        .review-item p {
+            margin: 0;
+            color: #555;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Formulir Review Jualan</h1>
+        
+        <!-- Formulir Input -->
+        <form id="reviewForm">
+            <div class="form-group">
+                <label for="nama">Nama Anda:</label>
+                <input type="text" id="nama" placeholder="Tuliskan nama Anda" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="nilai">Nilai (1 - 5):</label>
+                <input type="number" id="nilai" min="1" max="5" placeholder="Berikan nilai 1 sampai 5" required>
+            </div>
+
+            <div class="form-group">
+                <label for="ulasan">Ulasan Anda:</label>
+                <textarea id="ulasan" rows="4" placeholder="Bagaimana pengalaman Anda dengan produk ini?" required></textarea>
+            </div>
+            
+            <button type="submit">Kirim Review</button>
+        </form>
+
+        <!-- Tempat Menampilkan Daftar Review -->
+        <div class="review-list">
+            <h2>Daftar Ulasan Masuk</h2>
+            <div id="daftarUlasan">
+                <!-- Elemen review baru dari JavaScript akan disisipkan di sini -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Mengambil referensi dari form dan area daftar ulasan di HTML
+        const form = document.getElementById('reviewForm');
+        const daftarUlasan = document.getElementById('daftarUlasan');
+
+        // 2. Memberitahu aplikasi untuk menjalankan fungsi ini ketika tombol 'submit' ditekan
+        form.addEventListener('submit', function(event) {
+            
+            // Mencegah halaman web melakukan proses muat ulang (refresh) otomatis
+            event.preventDefault();
+
+            // 3. Mengambil nilai/teks yang baru saja diketikkan pengguna
+            const nama = document.getElementById('nama').value;
+            const nilai = document.getElementById('nilai').value;
+            const ulasan = document.getElementById('ulasan').value;
+
+            // 4. Merangkai data tersebut menjadi satu blok kode HTML baru
+            const elemenReviewBaru = `
+                <div class="review-item">
+                    <h4>${nama} <span class="rating">(Nilai: ⭐ ${nilai}/5)</span></h4>
+                    <p>${ulasan}</p>
+                </div>
+            `;
+
+            // 5. Menyisipkan blok HTML baru tersebut ke dalam area daftar ulasan
+            daftarUlasan.innerHTML += elemenReviewBaru;
+
+            // 6. Mengosongkan isian form agar siap digunakan kembali
+            form.reset();
+        });
+    </script>
+
+</body>
+</html>
